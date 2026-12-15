@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Brand design tokens (Tailwind v4 theme) */
+@theme {
+  --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* Brand palette — Pantone Aqua Splash (14-4812 TCX) + Chicory Coffee (19-1419 TCX) + black */
+  --color-aqua: #85CED1;             /* Aqua Splash */
+  --color-coffee: #4A342E;           /* Chicory Coffee */
+  /* Primary (token names kept so every page keeps working) */
+  --color-brand-sky: #85CED1;        /* Aqua Splash — accents on dark backgrounds only */
+  --color-brand-sky-soft: #EAF6F7;   /* soft aqua tint for light sections */
+  /* Secondary */
+  --color-brand-purple: #4A342E;     /* Chicory Coffee: buttons, links, heading accents (AA on white) */
+  --color-brand-purple-dark: #2E201C;
+  --color-brand-green: #85CED1;      /* Aqua Splash for icons/badges on dark backgrounds */
+  --color-brand-green-dark: #4A342E; /* coffee text on white */
+  --color-brand-blue: #4A342E;
+  --color-navy: #1E1512;             /* deep coffee-black for dark bands */
+  --color-navy-2: #2E211C;
+  /* Neutral ink */
+  --color-ink: #0A0A0A;              /* black */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-slate-700 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif font-bold tracking-tight text-ink;
+  }
+  /* Visible keyboard focus (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 3px solid var(--color-brand-purple);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 py-3 text-base font-medium transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-brand-purple text-white hover:bg-brand-purple-dark;
+}
+@utility btn-accent {
+  @apply btn bg-white text-ink hover:bg-brand-sky;
+}
+@utility btn-outline {
+  @apply btn border-2 border-brand-purple text-brand-purple hover:bg-brand-purple hover:text-white;
+}
+@utility btn-light {
+  @apply btn bg-white text-brand-purple hover:bg-brand-sky-soft;
+}
+@utility eyebrow {
+  @apply text-sm font-bold tracking-wider text-brand-green-dark uppercase;
+}
+@utility section {
+  @apply py-16 sm:py-20 lg:py-24;
+}
+
+/* Hero background video: people who prefer reduced motion see the still poster (set on the section) */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}

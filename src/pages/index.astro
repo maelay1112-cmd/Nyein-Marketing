@@ -1,0 +1,387 @@
+---
+/**
+ * Home page — personal portfolio & service site for Nyein (freelance digital marketer).
+ * Sections: Hero · Services · Case studies · About · Testimonials · FAQ & Contact
+ * SEO/AEO: one H1, answer-first intro, question-style FAQ with FAQPage schema.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+import { SERVICES } from '../data/services';
+import type { FAQ as FAQItem } from '../data/services';
+import { faqSchema, serviceListSchema } from '../lib/schema';
+
+const title = 'Nyein Marketing | Freelance Digital Marketer in Dubai — SEO, Ads & Social';
+const description =
+  'Nyein is a Dubai-based freelance digital marketer helping businesses grow online with SEO, social media, content strategy, Meta & Google Ads and email funnels. Book a free discovery call.';
+
+/* ---------- Services (5 cards). `href` links to a detail page where one exists. ---------- */
+const services = [
+  {
+    icon: 'search',
+    name: 'SEO (Search Engine Optimization)',
+    text: 'Technical fixes, keyword strategy and on-page content that help you rank for the searches your customers already make.',
+    outcome: 'More organic visitors who are ready to buy',
+    href: '/services/seo',
+  },
+  {
+    icon: 'users',
+    name: 'Social Media Marketing',
+    text: 'A clear content calendar, on-brand posts and community management on the platforms your audience actually uses.',
+    outcome: 'A loyal audience that turns into enquiries',
+  },
+  {
+    icon: 'data',
+    name: 'Content Strategy',
+    text: 'Blogs, guides and posts planned around search intent and your sales journey, so every piece of content has a job to do.',
+    outcome: 'Content that builds trust and drives sign-ups',
+  },
+  {
+    icon: 'target',
+    name: 'Paid Ads (Meta & Google Ads)',
+    text: 'Targeted campaigns with tested creatives, careful audience setup and weekly optimisation to stretch every dirham.',
+    outcome: 'Lower cost per lead, higher return on ad spend',
+    href: '/services/digital-marketing',
+  },
+  {
+    icon: 'mail',
+    name: 'Email & Funnel Optimization',
+    text: 'Welcome sequences, nurture emails and landing-page improvements that guide visitors from interest to purchase.',
+    outcome: 'More sales from the traffic you already have',
+    href: '/services/email-marketing',
+  },
+] as const;
+
+/* ---------- Case studies — SAMPLE content: replace with your real projects and numbers. ---------- */
+const cases = [
+  {
+    tag: 'Local café · SEO',
+    challenge: 'The café was almost invisible online and did not appear in local “coffee near me” searches.',
+    strategy: 'Optimised the Google Business Profile, built local landing pages, collected reviews and improved site speed.',
+    results: [
+      { value: '+180%', label: 'map views' },
+      { value: 'Top 3', label: 'local ranking' },
+      { value: '+42%', label: 'walk-in orders' },
+    ],
+  },
+  {
+    tag: 'Online fashion shop · Meta Ads',
+    challenge: 'Ads were spending budget, but sales stayed flat and the cost per purchase kept rising.',
+    strategy: 'Rebuilt audiences, tested 12 ad creatives, added retargeting and a cart-recovery email flow.',
+    results: [
+      { value: '3.8x', label: 'return on ad spend' },
+      { value: '−35%', label: 'cost per purchase' },
+      { value: '+60%', label: 'monthly revenue' },
+    ],
+  },
+  {
+    tag: 'Training centre · Content + Email',
+    challenge: 'Plenty of social followers, but very few people enrolled in paid courses.',
+    strategy: 'Created a free lead magnet, a 5-email nurture sequence and a focused enrolment landing page.',
+    results: [
+      { value: '1,200', label: 'new leads' },
+      { value: '24%', label: 'email click rate' },
+      { value: '2x', label: 'course sign-ups' },
+    ],
+  },
+];
+
+/* ---------- Testimonials — SAMPLE content: replace with real client feedback (with permission). ---------- */
+const reviews = [
+  {
+    quote: 'Nyein explained everything in simple terms and sent clear updates every week. Within three months our online orders were coming in daily instead of weekly.',
+    name: 'Sara M.',
+    role: 'Owner, boutique bakery',
+  },
+  {
+    quote: 'Our ad costs finally made sense. She tested ideas quickly, showed us exactly what worked, and our return on ad spend more than tripled.',
+    name: 'Omar K.',
+    role: 'Founder, e-commerce store',
+  },
+  {
+    quote: 'Very organised and always on time. The email funnel she built still brings us new students every month without extra work from our team.',
+    name: 'Hnin W.',
+    role: 'Director, language school',
+  },
+];
+
+/* ---------- FAQ (pricing, timelines, reporting) ---------- */
+const faqs: FAQItem[] = [
+  {
+    question: 'How does your pricing work?',
+    answer: 'I offer three options: a one-time project (such as an SEO audit or funnel setup), a monthly retainer for ongoing marketing, or a custom package. After our discovery call you receive a clear proposal with a fixed price, so there are no surprises. Ad spend is paid directly to Meta or Google.',
+  },
+  {
+    question: 'How long until I see results?',
+    answer: 'Paid ads can start bringing leads within 2–4 weeks. SEO and content usually take 3–6 months to build strong momentum. We agree realistic milestones together from day one.',
+  },
+  {
+    question: 'How will I know what is working?',
+    answer: 'You get a simple monthly report covering traffic, leads, sales and costs, plus what I am doing next and why. You can also message me any time for a quick update.',
+  },
+  {
+    question: 'Do I need a big budget to work with you?',
+    answer: 'No. I work with small and growing businesses too. We start with the one or two channels that give you the best return, then grow from there.',
+  },
+  {
+    question: 'What do you need from me to get started?',
+    answer: 'Access to your website, social and ad accounts, plus a short chat about your customers and goals. I take care of the rest.',
+  },
+];
+
+/**
+ * Inquiry form: a static site has no server, so the form posts to an external
+ * form service. Replace FORM_ACTION with your Formspree / Netlify Forms / Web3Forms URL.
+ * Until then it opens the visitor's email app.
+ */
+const FORM_ACTION = `mailto:${SITE.email}?subject=${encodeURIComponent('Website enquiry')}`;
+const isMailto = FORM_ACTION.startsWith('mailto:');
+const inputClass =
+  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-ink placeholder:text-slate-500 focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/30 focus:outline-none';
+---
+
+<BaseLayout title={title} description={description} path="/" schema={[serviceListSchema(SERVICES), faqSchema(faqs)]}>
+  <!-- 1. Hero -->
+  <section class="relative overflow-hidden bg-aqua bg-[url(/images/hero-glass-poster.webp)] bg-cover bg-[70%_center] text-coffee">
+    <!-- Background: looping glass motion video (silent) -->
+    <video
+      class="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover object-[70%_center]"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="/images/hero-glass-poster.webp"
+      aria-hidden="true"
+    >
+      <source src="/videos/hero-glass.mp4" type="video/mp4" />
+    </video>
+    <!-- Soften the left side with Aqua Splash so the headline stays readable -->
+    <div class="pointer-events-none absolute inset-0 bg-aqua/75 lg:bg-transparent lg:bg-linear-to-r lg:from-aqua lg:via-aqua/70 lg:to-transparent" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-coffee" aria-hidden="true"></div>
+    <div class="container-site relative py-20 sm:py-24 lg:py-32">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-2 rounded-full bg-coffee px-4 py-1.5 text-sm font-medium text-aqua">
+          <span class="h-2 w-2 rounded-full bg-aqua" aria-hidden="true"></span>
+          Freelance digital marketer · {SITE.address.locality}
+        </p>
+        <h1 class="mt-6 text-4xl leading-tight text-ink sm:text-5xl lg:text-6xl">
+          Turn clicks into <em class="text-coffee">customers</em>, not just traffic
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-coffee" data-speakable>
+          I'm Nyein, a freelance digital marketer. I help small and growing businesses get found online, reach the right
+          people and turn that attention into real sales — with SEO, social media, paid ads and email funnels built around
+          your numbers.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="#contact" class="btn bg-coffee font-semibold text-white shadow-lg hover:bg-ink">
+            Book a Free Discovery Call <Icon name="arrow" class="h-5 w-5" />
+          </a>
+          <a href="#work" class="btn border-2 border-coffee font-semibold text-coffee hover:bg-coffee hover:text-white">View Case Studies</a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-coffee">
+          <li class="flex items-center gap-2"><Icon name="check" class="h-5 w-5 text-coffee" />Free 30-minute strategy call</li>
+          <li class="flex items-center gap-2"><Icon name="check" class="h-5 w-5 text-coffee" />You work with me directly</li>
+          <li class="flex items-center gap-2"><Icon name="check" class="h-5 w-5 text-coffee" />Clear monthly reports</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Services -->
+  <section id="services" class="section scroll-mt-20 bg-white" aria-labelledby="services-heading">
+    <div class="container-site">
+      <div class="max-w-3xl">
+        <h2 id="services-heading" class="text-3xl sm:text-4xl">Services built around results</h2>
+        <p class="mt-4 text-lg text-slate-700">
+          Choose one channel or combine them into a full growth plan. Every service starts with your goals and ends with
+          numbers you can see.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          services.map((s) => (
+            <article class="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-brand-purple hover:shadow-lg">
+              <div class="flex h-13 w-13 items-center justify-center rounded-xl bg-navy text-white">
+                <Icon name={s.icon} class="h-6 w-6" />
+              </div>
+              <h3 class="mt-5 text-xl">
+                {'href' in s ? <a href={s.href} class="after:absolute after:inset-0 focus:outline-none">{s.name}</a> : s.name}
+              </h3>
+              <p class="mt-3 flex-1 text-slate-700">{s.text}</p>
+              <p class="mt-5 flex items-start gap-2 font-medium text-brand-purple">
+                <Icon name="arrow" class="mt-0.5 h-5 w-5 shrink-0" />{s.outcome}
+              </p>
+            </article>
+          ))
+        }
+        <div class="flex flex-col justify-center rounded-2xl bg-brand-sky-soft p-7">
+          <h3 class="text-xl">Not sure where to start?</h3>
+          <p class="mt-3 text-slate-700">Tell me about your business and I'll recommend the channels with the best return.</p>
+          <a href="#contact" class="btn-primary mt-6 self-start">Work With Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Case studies -->
+  <section id="work" class="section scroll-mt-20 bg-slate-50" aria-labelledby="work-heading">
+    <div class="container-site">
+      <div class="max-w-3xl">
+        <h2 id="work-heading" class="text-3xl sm:text-4xl">Selected work</h2>
+        <p class="mt-4 text-lg text-slate-700">The problem, the plan and what changed — how strategy turns into measurable growth.</p>
+      </div>
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {
+          cases.map((c) => (
+            <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+              <span class="self-start rounded-full bg-brand-sky-soft px-3 py-1 text-sm font-medium text-brand-purple">{c.tag}</span>
+              <dl class="mt-5 mb-6 space-y-4">
+                <div><dt class="font-bold text-ink">Challenge</dt><dd class="mt-1 text-slate-700">{c.challenge}</dd></div>
+                <div><dt class="font-bold text-ink">Strategy</dt><dd class="mt-1 text-slate-700">{c.strategy}</dd></div>
+              </dl>
+              <dl class="mt-auto grid grid-cols-3 gap-2 border-t border-slate-200 pt-5">
+                {c.results.map((r) => (
+                  <div>
+                    <dd class="text-2xl font-bold text-brand-purple">{r.value}</dd>
+                    <dt class="text-xs leading-snug text-slate-600">{r.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+      <p class="mt-6 text-sm text-slate-500">Sample case studies — replace with real projects before launch.</p>
+    </div>
+  </section>
+
+  <!-- 4. About -->
+  <section id="about" class="section scroll-mt-20 bg-white" aria-labelledby="about-heading">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <figure class="mx-auto w-full max-w-sm">
+        <picture>
+          <source srcset="/images/brand-mark.webp" type="image/webp" />
+          <img src="/images/brand-mark.jpg" alt="Nyein Marketing logo" width="800" height="700" loading="lazy" class="h-auto w-full rounded-[2rem] shadow-lg ring-1 ring-slate-200" />
+        </picture>
+      </figure>
+      <div>
+        <h2 id="about-heading" class="text-3xl sm:text-4xl">Hi, I'm Nyein</h2>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-slate-700">
+          <p>
+            I'm a hands-on digital marketer based in {SITE.address.locality}. I work directly with every client — no
+            hand-offs to a junior team — so you always know who is looking after your marketing.
+          </p>
+          <p>
+            I love the moment a campaign starts to click. I dig into the data, test ideas quickly and keep what works.
+            My goal is simple: marketing that pays for itself, explained in plain language, with honest reports and your
+            budget treated like my own.
+          </p>
+        </div>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+          <li class="rounded-2xl bg-brand-sky-soft p-5"><span class="block font-bold text-ink">Hands-on</span><span class="text-sm text-slate-700">You work with me directly, start to finish.</span></li>
+          <li class="rounded-2xl bg-brand-sky-soft p-5"><span class="block font-bold text-ink">Analytical</span><span class="text-sm text-slate-700">Every choice is backed by tracking and tests.</span></li>
+          <li class="rounded-2xl bg-brand-sky-soft p-5"><span class="block font-bold text-ink">Growth-first</span><span class="text-sm text-slate-700">Success means leads and sales, not likes.</span></li>
+        </ul>
+        <a href="#contact" class="btn-primary mt-8">Work With Me <Icon name="arrow" class="h-5 w-5" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Testimonials -->
+  <section id="reviews" class="section scroll-mt-20 bg-navy text-white" aria-labelledby="reviews-heading">
+    <div class="container-site">
+      <div class="max-w-3xl">
+        <h2 id="reviews-heading" class="text-3xl text-white sm:text-4xl">What clients say</h2>
+        <p class="mt-4 text-lg text-slate-300">Clear communication and campaigns that move the numbers.</p>
+      </div>
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {
+          reviews.map((r) => (
+            <figure class="flex flex-col rounded-2xl border border-white/10 bg-navy-2 p-7">
+              <p class="tracking-widest text-brand-sky" aria-label="5 out of 5 stars">★★★★★</p>
+              <blockquote class="mt-4 flex-1 text-lg leading-relaxed text-slate-200">“{r.quote}”</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white font-bold text-navy" aria-hidden="true">{r.name[0]}</span>
+                <span><span class="block font-bold text-white">{r.name}</span><span class="block text-sm text-slate-400">{r.role}</span></span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="mt-6 text-sm text-slate-400">Sample testimonials — replace with real client feedback (with permission) before launch.</p>
+    </div>
+  </section>
+
+  <!-- 6. FAQ & Contact -->
+  <div id="faq" class="scroll-mt-20">
+    <FAQ faqs={faqs} title="Questions about working together" />
+  </div>
+
+  <section id="contact" class="section scroll-mt-20 bg-slate-50" aria-labelledby="contact-heading">
+    <div class="container-site grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <h2 id="contact-heading" class="text-3xl sm:text-4xl">Let's grow your business</h2>
+        <p class="mt-4 text-lg text-slate-700">
+          Tell me a little about your goals. I reply within one business day to set up your free discovery call.
+        </p>
+        <ul class="mt-8 space-y-4">
+          <li>
+            <a href={`mailto:${SITE.email}`} class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 hover:border-brand-purple">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-sky-soft text-brand-purple"><Icon name="mail" /></span>
+              <span><span class="block text-sm text-slate-600">Email</span><span class="block font-medium break-all text-ink">{SITE.email}</span></span>
+            </a>
+          </li>
+          <li>
+            <a href={`tel:${SITE.phone}`} class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 hover:border-brand-purple">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-sky-soft text-brand-purple"><Icon name="phone" /></span>
+              <span><span class="block text-sm text-slate-600">Phone / WhatsApp</span><span class="block font-medium text-ink">{SITE.phoneDisplay}</span></span>
+            </a>
+          </li>
+          <li>
+            <a href={SITE.social.facebook} target="_blank" rel="noopener me" class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 hover:border-brand-purple">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-sky-soft text-brand-purple"><Icon name="facebook" /></span>
+              <span><span class="block text-sm text-slate-600">Facebook</span><span class="block font-medium text-ink">Message me on Facebook</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:col-span-3">
+        <h3 class="text-2xl">Send an inquiry</h3>
+        <form class="mt-6 grid gap-5 sm:grid-cols-2" action={FORM_ACTION} method="post" enctype={isMailto ? 'text/plain' : 'multipart/form-data'}>
+          <div>
+            <label for="name" class="font-medium text-ink">Name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required class={inputClass} />
+          </div>
+          <div>
+            <label for="email" class="font-medium text-ink">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required class={inputClass} />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="company" class="font-medium text-ink">Business / website</label>
+            <input id="company" name="company" type="text" autocomplete="organization" class={inputClass} />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="service" class="font-medium text-ink">I'm interested in</label>
+            <select id="service" name="service" class={inputClass}>
+              <option value="">Not sure yet</option>
+              {services.map((s) => <option value={s.name}>{s.name}</option>)}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="message" class="font-medium text-ink">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" required class={inputClass} placeholder="What would you like to achieve in the next 3–6 months?"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="btn-primary w-full sm:w-auto">Send Inquiry <Icon name="arrow" class="h-5 w-5" /></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>

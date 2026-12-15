@@ -1,0 +1,9 @@
+---
+import ServiceTemplate from '../../components/ServiceTemplate.astro';
+import { getService } from '../../data/services';
+
+// Content lives in src/data/services.ts → edit text there.
+const service = getService('seo');
+---
+
+<ServiceTemplate service={service} />

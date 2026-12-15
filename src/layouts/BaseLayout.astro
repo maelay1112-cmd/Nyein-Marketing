@@ -1,0 +1,55 @@
+---
+/**
+ * BaseLayout.astro — shared HTML shell for every page.
+ * Centralises metadata (SEO.astro), OpenGraph/Twitter cards and JSON-LD (Schema.astro).
+ */
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Schema from '../components/Schema.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+import { webPageSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD nodes for this page (Breadcrumb, Service, FAQPage …) */
+  schema?: Record<string, unknown>[];
+  pageType?: string;
+}
+
+const { title, description, path = Astro.url.pathname, image, noindex = false, schema = [], pageType } = Astro.props;
+const graph = noindex ? [] : [webPageSchema({ path, title, description, type: pageType }), ...schema];
+---
+
+<!doctype html>
+<html lang={SITE.language} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <SEO title={title} description={description} path={path} image={image} noindex={noindex} />
+    <Schema graph={graph} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only z-[100] rounded-md bg-brand-purple px-4 py-3 font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Skip to main content
+    </a>
+    <Header />
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

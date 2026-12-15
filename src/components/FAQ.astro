@@ -1,0 +1,34 @@
+---
+/**
+ * FAQ.astro — accessible accordion (native <details>, no JS).
+ * Answers stay in the HTML, so search engines and AI answer engines can read them.
+ * Pair with faqSchema() in the page's schema prop.
+ */
+import type { FAQ } from '../data/services';
+interface Props {
+  faqs: FAQ[];
+  title?: string;
+  id?: string;
+}
+const { faqs, title = 'Frequently Asked Questions', id = 'faq' } = Astro.props;
+---
+
+<section class="section bg-white" aria-labelledby={`${id}-heading`}>
+  <div class="container-site max-w-4xl">
+    <p class="eyebrow text-center">FAQ</p>
+    <h2 id={`${id}-heading`} class="mt-2 text-center text-3xl sm:text-4xl">{title}</h2>
+    <div class="mt-10 divide-y divide-slate-200 rounded-2xl border border-slate-200">
+      {
+        faqs.map((faq, i) => (
+          <details class="group p-6" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+              <h3 class="text-lg font-medium text-ink">{faq.question}</h3>
+              <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-sky-soft text-brand-purple transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-4 leading-relaxed text-slate-700">{faq.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

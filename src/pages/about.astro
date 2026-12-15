@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const title = 'About Nyein Marketing | Data-Driven Marketing Agency in Dubai';
+const description =
+  'Learn about Nyein Marketing, a Dubai performance digital marketing agency. Our mission, values and data-driven approach to SEO, ads and lead generation.';
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+];
+
+const values = [
+  { icon: 'data', title: 'Evidence over opinion', text: 'We let tracked results — not assumptions — decide where your budget goes.' },
+  { icon: 'shield', title: 'Honesty & transparency', text: 'Clear pricing, clear reports and no promises we cannot keep, like guaranteed #1 rankings.' },
+  { icon: 'target', title: 'Outcomes first', text: 'Leads, sales and ROI are the scoreboard. Clicks and likes are only signals.' },
+  { icon: 'users', title: 'True partnership', text: 'We work as an extension of your team and explain every recommendation.' },
+] as const;
+---
+
+<BaseLayout title={title} description={description} path="/about" pageType="AboutPage" schema={[breadcrumbSchema(breadcrumbs)]}>
+  <PageHero
+    eyebrow="About us"
+    title="A Dubai Marketing Agency that Measures Everything"
+    lead={`${SITE.name} is a performance digital marketing agency based in Dubai, United Arab Emirates. We help businesses grow with data-driven SEO, paid advertising and email marketing focused on qualified leads and measurable return on investment.`}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section" aria-labelledby="story-heading">
+    <div class="container-site grid gap-12 lg:grid-cols-2">
+      <div>
+        <h2 id="story-heading" class="text-3xl sm:text-4xl">Who we are</h2>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed">
+          <p>
+            Many businesses spend money on marketing without knowing which activities actually bring in customers.
+            {SITE.name} was created to change that. We connect every campaign to clear business goals and track the
+            full journey — from first click to enquiry to sale.
+          </p>
+          <p>
+            Our team combines technical SEO, paid media and marketing automation skills, so your channels work together
+            instead of in silos. The result is a marketing system that keeps improving, month after month.
+          </p>
+        </div>
+        <figure class="mt-10 max-w-sm">
+          <picture>
+            <source srcset="/images/about-founder.webp" type="image/webp" />
+            <img src="/images/about-founder.jpg" alt="Portrait of the founder of Nyein Marketing, a digital marketing agency in Dubai" width="800" height="998" loading="lazy" class="h-auto w-full rounded-2xl object-cover shadow-sm ring-1 ring-slate-200" />
+          </picture>
+          <figcaption class="mt-3 text-sm text-slate-600">Founder, {SITE.name}</figcaption>
+        </figure>
+      </div>
+      <div class="rounded-2xl bg-brand-purple p-8 text-white sm:p-10">
+        <h2 class="text-2xl text-white">Our mission</h2>
+        <p class="mt-4 text-lg text-white/90" data-speakable>
+          To help Dubai and UAE businesses grow predictably by making digital marketing measurable, transparent and
+          focused on real business results.
+        </p>
+        <h2 class="mt-10 text-2xl text-white">What makes us different?</h2>
+        <ul class="mt-4 space-y-3">
+          <li class="flex gap-3"><Icon name="check" class="h-6 w-6 shrink-0 text-brand-green" />Full conversion tracking set up before we scale spend</li>
+          <li class="flex gap-3"><Icon name="check" class="h-6 w-6 shrink-0 text-brand-green" />SEO built for both Google and AI answer engines (AEO)</li>
+          <li class="flex gap-3"><Icon name="check" class="h-6 w-6 shrink-0 text-brand-green" />Plain-language monthly reports and strategy calls</li>
+          <li class="flex gap-3"><Icon name="check" class="h-6 w-6 shrink-0 text-brand-green" />Flexible monthly engagements — no long lock-in</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-slate-50" aria-labelledby="values-heading">
+    <div class="container-site">
+      <p class="eyebrow">Our values</p>
+      <h2 id="values-heading" class="mt-2 text-3xl sm:text-4xl">How we work</h2>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          values.map((v) => (
+            <li class="rounded-2xl border border-slate-200 bg-white p-6">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-sky-soft text-brand-purple">
+                <Icon name={v.icon} class="h-6 w-6" />
+              </span>
+              <h3 class="mt-4 text-lg">{v.title}</h3>
+              <p class="mt-2 text-slate-700">{v.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CTA title="Let’s build your growth plan together" />
+</BaseLayout>

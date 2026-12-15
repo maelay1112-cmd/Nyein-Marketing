@@ -1,0 +1,19 @@
+# Nyein Marketing
+
+> Nyein Marketing is a Dubai-based performance digital marketing agency offering data-driven SEO, digital marketing (paid ads and social media) and email marketing services focused on lead generation and measurable ROI.
+
+- Location: Dubai, United Arab Emirates
+- Phone: +971123456789
+- Email: maelay1112@gmail.com
+- Website: https://nyeinyadanarsoe.com
+- Facebook: https://www.facebook.com/nyeinmarketing
+
+## Pages
+
+- [Home](https://nyeinyadanarsoe.com/): Overview of Nyein Marketing and its data-driven approach
+- [Services](https://nyeinyadanarsoe.com/services): All marketing services
+- [Digital Marketing Service](https://nyeinyadanarsoe.com/services/digital-marketing): Paid search, paid social and conversion-focused campaigns
+- [Email Marketing Service](https://nyeinyadanarsoe.com/services/email-marketing): Email strategy, automation and newsletters
+- [SEO Service](https://nyeinyadanarsoe.com/services/seo): Technical SEO, on-page SEO, local SEO and AEO
+- [About](https://nyeinyadanarsoe.com/about): Who we are and how we work
+- [Contact](https://nyeinyadanarsoe.com/contact): Phone, email and enquiry form

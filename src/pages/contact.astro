@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
+import { SERVICES } from '../data/services';
+import { breadcrumbSchema } from '../lib/schema';
+
+const title = 'Contact Nyein Marketing | Free Digital Marketing Consultation Dubai';
+const description =
+  'Contact Nyein Marketing in Dubai for a free SEO and digital marketing consultation. Call +971 12 345 6789 or send us a message today.';
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Contact', path: '/contact' },
+];
+
+/**
+ * Form submission: static sites have no server, so the form posts to an
+ * external form endpoint. Replace FORM_ACTION with your Formspree / Netlify Forms /
+ * Web3Forms URL. Until then it falls back to opening the visitor's email app.
+ */
+const FORM_ACTION = `mailto:${SITE.email}?subject=${encodeURIComponent('Website enquiry')}`;
+const isMailto = FORM_ACTION.startsWith('mailto:');
+
+const inputClass =
+  'mt-2 block w-full rounded-lg border border-slate-400 bg-white px-4 py-3 text-ink placeholder:text-slate-500 focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/30 focus:outline-none';
+---
+
+<BaseLayout title={title} description={description} path="/contact" pageType="ContactPage" schema={[breadcrumbSchema(breadcrumbs)]}>
+  <PageHero
+    eyebrow="Contact"
+    title="Get a Free Digital Marketing Consultation"
+    lead={`Call ${SITE.phoneDisplay}, email ${SITE.email} or send the form below. We reply to every enquiry within one business day.`}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section" aria-labelledby="contact-heading">
+    <div class="container-site grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <h2 id="contact-heading" class="text-3xl">How can you contact us?</h2>
+        <p class="mt-4 text-lg">Choose the option that suits you best — we are happy to talk through your goals.</p>
+        <ul class="mt-8 space-y-4">
+          <li>
+            <a href={`tel:${SITE.phone}`} class="flex items-start gap-4 rounded-2xl border border-slate-200 p-5 hover:border-brand-purple">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-sky-soft text-brand-purple"><Icon name="phone" /></span>
+              <span><span class="block text-sm text-slate-600">Phone</span><span class="block text-lg font-medium text-ink">{SITE.phoneDisplay}</span></span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.email}`} class="flex items-start gap-4 rounded-2xl border border-slate-200 p-5 hover:border-brand-purple">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-sky-soft text-brand-purple"><Icon name="mail" /></span>
+              <span><span class="block text-sm text-slate-600">Email</span><span class="block text-lg font-medium break-all text-ink">{SITE.email}</span></span>
+            </a>
+          </li>
+          <li class="flex items-start gap-4 rounded-2xl border border-slate-200 p-5">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-sky-soft text-brand-purple"><Icon name="pin" /></span>
+            <span><span class="block text-sm text-slate-600">Location</span><span class="block text-lg font-medium text-ink">{SITE.address.locality}, {SITE.address.countryName}</span></span>
+          </li>
+          <li class="flex items-start gap-4 rounded-2xl border border-slate-200 p-5">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-sky-soft text-brand-purple"><Icon name="clock" /></span>
+            <span><span class="block text-sm text-slate-600">Business hours</span><span class="block text-lg font-medium text-ink">Mon – Fri, 9:00 – 18:00 (GST)</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-10 lg:col-span-3">
+        <h2 class="text-2xl">Send us a message</h2>
+        <p class="mt-2 text-slate-700">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+        <form
+          class="mt-8 grid gap-6 sm:grid-cols-2"
+          action={FORM_ACTION}
+          method="post"
+          enctype={isMailto ? 'text/plain' : 'multipart/form-data'}
+          aria-labelledby="form-heading"
+        >
+          <span id="form-heading" class="sr-only">Contact form</span>
+          <div>
+            <label for="name" class="font-medium text-ink">Full name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required class={inputClass} />
+          </div>
+          <div>
+            <label for="email" class="font-medium text-ink">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required class={inputClass} />
+          </div>
+          <div>
+            <label for="phone" class="font-medium text-ink">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" class={inputClass} />
+          </div>
+          <div>
+            <label for="company" class="font-medium text-ink">Company / website</label>
+            <input id="company" name="company" type="text" autocomplete="organization" class={inputClass} />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="service" class="font-medium text-ink">Service you are interested in</label>
+            <select id="service" name="service" class={inputClass}>
+              <option value="">Not sure yet</option>
+              {SERVICES.map((s) => <option value={s.name}>{s.name}</option>)}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="message" class="font-medium text-ink">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" required class={inputClass} aria-describedby="message-hint"></textarea>
+            <p id="message-hint" class="mt-2 text-sm text-slate-600">Tell us about your business, goals and current marketing.</p>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="btn-primary w-full sm:w-auto">Send Message <Icon name="arrow" class="h-5 w-5" /></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

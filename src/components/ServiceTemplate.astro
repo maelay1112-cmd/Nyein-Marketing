@@ -1,0 +1,133 @@
+---
+/**
+ * ServiceTemplate.astro — shared layout for every /services/* page.
+ * Structure is answer-first (AEO): H1 → direct definition → benefits →
+ * inclusions → process → FAQ, with Service + FAQPage + Breadcrumb schema.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import FAQ from './FAQ.astro';
+import CTA from './CTA.astro';
+import Icon from './Icon.astro';
+import ServiceCard from './ServiceCard.astro';
+import { SERVICES, type Service } from '../data/services';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/schema';
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services' },
+  { name: service.name, path: service.path },
+];
+const others = SERVICES.filter((s) => s.slug !== service.slug);
+---
+
+<BaseLayout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  path={service.path}
+  schema={[breadcrumbSchema(breadcrumbs), serviceSchema(service), faqSchema(service.faqs)]}
+>
+  <PageHero eyebrow={service.shortName} title={service.headline} lead={service.intro} breadcrumbs={breadcrumbs}>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="/contact" class="btn-primary">Get a Free {service.shortName} Audit</a>
+      <a href="#whats-included" class="btn-outline">What’s Included</a>
+    </div>
+  </PageHero>
+
+  <!-- Answer-first definition block (featured snippet / AI answer target) -->
+  <section class="section" aria-labelledby="definition-heading">
+    <div class="container-site grid gap-12 lg:grid-cols-2 lg:items-start">
+      <div>
+        <h2 id="definition-heading" class="text-3xl sm:text-4xl">{service.definitionQuestion}</h2>
+        <p class="mt-6 text-lg leading-relaxed" data-speakable>{service.definition}</p>
+        <h3 class="mt-10 text-xl">Who is this service for?</h3>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {
+            service.idealFor.map((item) => (
+              <li class="flex gap-3">
+                <Icon name="check" class="h-6 w-6 shrink-0 text-brand-green-dark" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <img
+          src={`/images/illustrations/service-${service.slug}.svg`}
+          alt={`${service.name} illustration`}
+          width="600"
+          height="400"
+          loading="lazy"
+          class="h-auto w-full rounded-2xl shadow-sm ring-1 ring-slate-200 sm:col-span-2"
+        />
+        {
+          service.benefits.map((b) => (
+            <div class="rounded-2xl border border-slate-200 bg-brand-sky-soft/60 p-6">
+              <h3 class="text-lg">{b.title}</h3>
+              <p class="mt-2 text-slate-700">{b.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="whats-included" class="section scroll-mt-20 bg-slate-50" aria-labelledby="included-heading">
+    <div class="container-site">
+      <p class="eyebrow">Deliverables</p>
+      <h2 id="included-heading" class="mt-2 text-3xl sm:text-4xl">What does our {service.shortName.toLowerCase()} service include?</h2>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          service.includes.map((item) => (
+            <li class="flex gap-3 rounded-xl border border-slate-200 bg-white p-5">
+              <Icon name="check" class="h-6 w-6 shrink-0 text-brand-green-dark" />
+              <span class="font-medium text-ink">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="process-heading">
+    <div class="container-site">
+      <p class="eyebrow">Our process</p>
+      <h2 id="process-heading" class="mt-2 text-3xl sm:text-4xl">How does it work?</h2>
+      <ol class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {
+          service.process.map((step, i) => (
+            <li class="relative rounded-2xl border border-slate-200 p-6">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-purple font-bold text-white" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="mt-4 text-lg">
+                <span class="sr-only">Step {i + 1}: </span>
+                {step.title}
+              </h3>
+              <p class="mt-2 text-slate-700">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <FAQ faqs={service.faqs} title={`${service.shortName} FAQs`} />
+
+  <section class="section bg-slate-50" aria-labelledby="related-heading">
+    <div class="container-site">
+      <h2 id="related-heading" class="text-2xl sm:text-3xl">Related services</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {others.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTA title={`Ready to grow with ${service.shortName.toLowerCase()}?`} />
+</BaseLayout>
