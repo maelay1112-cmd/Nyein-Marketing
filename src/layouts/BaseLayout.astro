@@ -31,6 +31,8 @@ const graph = noindex ? [] : [webPageSchema({ path, title, description, type: pa
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Cookiebot consent banner: keep near the top of <head> so it loads before other scripts -->
+    <script is:inline id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="23a7a3e4-5195-465c-9006-a21e62b9ab2e" data-blockingmode="auto" type="text/javascript"></script>
     <meta name="generator" content={Astro.generator} />
     <SEO title={title} description={description} path={path} image={image} noindex={noindex} />
     <Schema graph={graph} />
