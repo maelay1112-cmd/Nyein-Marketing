@@ -1,0 +1,18 @@
+---
+interface Props { class?: string; tone?: 'dark' | 'light' }
+const { class: cls = 'h-10 w-auto', tone = 'dark' } = Astro.props;
+const from = tone === 'dark' ? '#4A342E' : '#FFFFFF';
+const id = `nm-${tone}`;
+const dots = [[194,96],[350,212],[167,200],[472,265],[218,163],[196,229],[189,268],[258,295],[213,332],[380,174],[450,196],[426,134],[444,236],[422,302],[292,258],[450,366]];
+---
+<svg class={cls} viewBox="152 78 338 306" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="180" y1="330" x2="470" y2="120">
+      <stop offset=".35" stop-color={from} /><stop offset="1" stop-color="#85CED1" />
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke={`url(#${id})`} stroke-width="9">
+    <path d="M194 96C240 85 275 105 295 135L350 212M167 200C172 160 190 128 225 128C250 128 262 142 275 162L368 308C385 332 405 337 420 337C450 337 465 305 472 265M218 163C200 175 205 200 196 229M189 268L164 372H241L258 295M213 332L246 186L277 235M380 174L399 92H475L450 196M426 134L393 281L365 235M444 236C440 265 432 275 422 302M292 258L350 340C375 372 410 378 450 366" />
+  </g>
+  <g fill={`url(#${id})`}>{dots.map(([x, y]) => <circle cx={x} cy={y} r="11" />)}</g>
+</svg>

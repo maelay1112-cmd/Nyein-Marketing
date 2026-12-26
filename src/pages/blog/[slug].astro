@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostList from '../../components/PostList.astro';
+import CTA from '../../components/CTA.astro';
+import { getService } from '../../data/services';
+import { articleSchema, breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const d = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const path = `/blog/${post.id}`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: d.title, path }];
+const service = getService(d.service);
+const date = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base path={path} title={d.metaTitle} description={d.description} type="article" published={d.published} updated={d.updated}
+  schema={[articleSchema({ ...d, path }), breadcrumbSchema(crumbs)]}>
+  <article>
+    <PageHead crumbs={crumbs} title={d.title}>
+      <p class="mt-6">By <a class="underline underline-offset-4" href="/about" rel="author">Nyein</a>, <time datetime={d.published.toISOString().slice(0, 10)}>{date(d.published)}</time>{d.updated && <>. Updated <time datetime={d.updated.toISOString().slice(0, 10)}>{date(d.updated)}</time></>}</p>
+    </PageHead>
+    <div class="wrap band grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-16">
+      <nav aria-label="In this article" class="self-start lg:sticky lg:top-8">
+        <p class="font-display text-xl">In this article</p>
+        <ul class="mt-4 space-y-2.5 border-l-4 border-aqua pl-5">{toc.map((h) => <li><a class="hover:underline" href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+      <div class="min-w-0">
+        <div class="prose"><Content /></div>
+        <aside class="mt-14 max-w-[42rem] bg-ivory p-7">
+          <h2 class="text-[1.6rem]">Need help with this?</h2>
+          <p class="mt-2">{service.intro}</p>
+          <p class="mt-4"><a class="link" href={`/services/${service.slug}`}>See {service.name}</a></p>
+        </aside>
+      </div>
+    </div>
+  </article>
+  <section class="wrap pb-18 md:pb-26" aria-labelledby="more"><h2 id="more" class="mb-8 text-[1.85rem]">Related articles</h2><PostList only={d.related} /></section>
+  <CTA />
+</Base>

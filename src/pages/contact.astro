@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { SITE, abs } from '../data/site';
+import { SERVICES } from '../data/services';
+import { breadcrumbSchema } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }];
+---
+<Base path="/contact" title="Contact a Hotel SEO Specialist in Dubai | NYEIN"
+  description="Start your SEO project with NYEIN, a freelance hotel SEO specialist in Dubai. Share your website and goals by contact form, email or message."
+  schema={[{ '@type': 'ContactPage', url: abs('/contact'), about: { '@id': abs('/') + '#person' } }, breadcrumbSchema(crumbs)]}>
+  <PageHead crumbs={crumbs} title="Let’s Improve Your Hotel’s Search Visibility." lead="Tell me about your property and what you would like more of. A few lines are enough to begin." />
+  <section class="wrap band grid gap-14 md:grid-cols-[7fr_5fr] md:gap-20">
+    <form id="contact-form" action={SITE.formEndpoint || undefined} method="post" data-endpoint={SITE.formEndpoint} data-email={SITE.email} class="space-y-6" aria-labelledby="form-title">
+      <h2 id="form-title">Start Your SEO Project</h2>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <label class="block font-semibold">Your name<input class="field font-normal" name="name" autocomplete="name" required /></label>
+        <label class="block font-semibold">Email<input class="field font-normal" type="email" name="email" autocomplete="email" required /></label>
+        <label class="block font-semibold">Business name<input class="field font-normal" name="business" autocomplete="organization" /></label>
+        <label class="block font-semibold">Website<input class="field font-normal" name="website" inputmode="url" autocomplete="url" placeholder="yourhotel.com" /></label>
+      </div>
+      <label class="block font-semibold">Service
+        <select class="field font-normal" name="service"><option>Not sure yet</option>{SERVICES.map((s) => <option>{s.name}</option>)}</select>
+      </label>
+      <label class="block font-semibold">What would you like to improve?<textarea class="field font-normal" name="message" rows="6" required></textarea></label>
+      <label class="hidden" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+      <button class="btn w-full sm:w-auto" type="submit">Send enquiry</button>
+      <p id="form-status" role="status" class="font-semibold empty:hidden"></p>
+      {import.meta.env.DEV && !SITE.formEndpoint && <p class="dev-note">Only you can see this note. Add <code>formEndpoint</code> in <code>src/data/site.ts</code> to receive messages directly. Until then the form opens the visitor’s email app.</p>}
+    </form>
+    <div>
+      <ContactLinks />
+      <h2 class="mt-12 text-[1.85rem] first:mt-0">Helpful to include</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-aqua"><li>Your website address</li><li>The city and type of business</li><li>What you want more of, such as direct room enquiries or table bookings</li><li>Who looks after the website now</li></ul>
+      <p class="soft mt-8">Based in {SITE.city}, UAE. Please do not send passwords through this form.</p>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  const status = document.querySelector<HTMLElement>('#form-status')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const { endpoint, email } = form.dataset;
+    const data = new FormData(form);
+    if (!endpoint) {
+      if (!email) { status.textContent = 'This form is not connected yet, so your enquiry was not sent.'; return; }
+      const value = (k: string) => String(data.get(k) ?? '');
+      const body = [`Name: ${value('name')}`, `Email: ${value('email')}`, `Business: ${value('business')}`, `Website: ${value('website')}`, `Service: ${value('service')}`, '', value('message')].join('\n');
+      location.href = `mailto:${email}?subject=${encodeURIComponent('SEO project enquiry')}&body=${encodeURIComponent(body)}`;
+      status.textContent = 'Your email app should open with the enquiry filled in. Press send there to finish.';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      status.textContent = 'Enquiry sent. Thank you, I will reply by email.';
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'generate_lead');
+    } catch {
+      status.textContent = email ? `The enquiry was not sent. Try again, or email ${email}.` : 'The enquiry was not sent. Check your connection and try again.';
+    } finally { button.disabled = false; }
+  });
+</script>

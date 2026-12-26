@@ -1,0 +1,47 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CTA from '../../components/CTA.astro';
+import { SERVICES, getService, type Service } from '../../data/services';
+import { breadcrumbSchema, serviceSchema } from '../../lib/schema';
+
+export const getStaticPaths = () => SERVICES.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+const { service: s } = Astro.props as { service: Service };
+const path = `/services/${s.slug}`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: s.name, path }];
+const article = await getEntry('blog', s.article);
+---
+<Base path={path} title={s.metaTitle} description={s.description} schema={[serviceSchema({ ...s, path }), breadcrumbSchema(crumbs)]}>
+  <PageHead crumbs={crumbs} title={s.headline} lead={s.intro}><a class="btn mt-8" href="/contact">Start Your SEO Project</a></PageHead>
+
+  <section class="wrap band" aria-labelledby="scope">
+    <h2 id="scope">What {s.name} covers</h2>
+    <dl class="mt-10 border-t border-coffee">
+      {s.scope.map((x) => <div class="grid gap-x-10 gap-y-1 border-b border-line py-6 md:grid-cols-[5fr_7fr] md:items-baseline"><dt class="font-display text-[1.45rem] leading-snug">{x.name}</dt><dd class="soft">{x.text}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="bg-ivory">
+    <div class="wrap band grid gap-14 md:grid-cols-2 md:gap-16">
+      <div><h2>Why it matters in hospitality</h2><p class="mt-5">{s.why}</p></div>
+      <div><h2>What you receive</h2><ul class="mt-5 list-disc space-y-2.5 pl-5 marker:text-aqua">{s.receive.map((r) => <li>{r}</li>)}</ul></div>
+    </div>
+  </section>
+
+  <section class="wrap band grid gap-10 md:grid-cols-[4fr_8fr] md:gap-14" aria-labelledby="faq">
+    <h2 id="faq">Common questions</h2>
+    <div class="space-y-9">{s.faq.map((f) => <div><h3>{f.q}</h3><p class="soft mt-2 max-w-[42rem]">{f.a}</p></div>)}</div>
+  </section>
+
+  <section class="wrap pb-18 md:pb-26" aria-labelledby="related">
+    <div class="grid gap-10 border-t border-coffee pt-10 md:grid-cols-[4fr_8fr] md:gap-14">
+      <h2 id="related" class="text-[1.85rem]">Works well with</h2>
+      <div>
+        <ul class="flex flex-wrap gap-x-8 gap-y-3">{s.related.map((r) => <li><a class="link" href={`/services/${r}`}>{getService(r).name}</a></li>)}</ul>
+        {article && <p class="mt-7">Read next: <a class="link" href={`/blog/${article.id}`}>{article.data.title}</a></p>}
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>

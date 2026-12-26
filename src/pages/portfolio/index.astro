@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import CTA from '../../components/CTA.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio' }];
+---
+<Base path="/portfolio" title="Hotel & Restaurant SEO Portfolio | NYEIN"
+  description="Sample SEO projects for hospitality: a hotel website audit, keyword research, restaurant local SEO, technical fixes, on-page work and content strategy."
+  schema={[breadcrumbSchema(crumbs)]}>
+  <PageHead crumbs={crumbs} title="SEO portfolio" lead="These sample projects show my method on invented hospitality businesses. They contain no client names and no results, because none of them were client work." />
+  <section class="wrap band" aria-label="Projects"><ProjectList heading="h2" /></section>
+  <CTA title="Would you like this for your own website?" />
+</Base>

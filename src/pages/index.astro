@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Portrait from '../components/Portrait.astro';
+import ServiceList from '../components/ServiceList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import PostList from '../components/PostList.astro';
+import CTA from '../components/CTA.astro';
+import { TOOLS } from '../data/site';
+import { WHY } from '../data/why';
+
+const searches = [
+  { q: 'where to stay in dubai with kids', stage: 'Still dreaming', page: 'An area guide with family rooms and nearby places' },
+  { q: 'hotel with day pass pool near me', stage: 'Free this weekend', page: 'A pool page with access times, rules and price' },
+  { q: 'meeting room for 20 people deira', stage: 'Comparing venues', page: 'A meetings page with layouts and capacities' },
+  { q: 'quiet café to work from in jlt', stage: 'Leaving in ten minutes', page: 'A complete Google Business Profile' },
+];
+---
+<Base path="/" title="Freelance SEO Specialist Dubai, Hotel SEO | NYEIN"
+  description="NYEIN is a freelance SEO specialist in Dubai helping hotels, resorts, restaurants and cafés get found on Google through hospitality-focused SEO.">
+
+  <section class="relative overflow-hidden lg:grid lg:grid-cols-[1fr_minmax(0,46vw)]">
+    <div class="px-5 pt-12 pb-14 sm:px-8 lg:flex lg:min-h-[44rem] lg:flex-col lg:justify-center lg:py-16 lg:pr-14 lg:pl-[max(2rem,calc((100vw-76rem)/2+2rem))]">
+      <h1>Helping Hotels Get Found on Google.</h1>
+      <p class="lead mt-6 max-w-[34rem]">Specialized SEO solutions for hotels, resorts, and hospitality businesses to improve search visibility, attract relevant organic traffic, and strengthen their online presence.</p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a class="btn" href="/services">Explore SEO Services</a>
+        <a class="btn-line" href="/contact">Let’s Discuss Your SEO Project</a>
+      </div>
+      <p class="soft mt-9">Nyein, freelance SEO specialist in Dubai, UAE</p>
+    </div>
+    <div class="flex items-end justify-end bg-aqua pt-8 lg:pt-10">
+      <Portrait priority class="block h-auto w-full max-w-[30rem] lg:max-h-[46rem] lg:w-auto lg:max-w-full" />
+    </div>
+  </section>
+
+  <section class="on-dark bg-coffee text-white" aria-labelledby="searches">
+    <div class="wrap band">
+      <div class="grid gap-6 md:grid-cols-[7fr_5fr] md:items-end">
+        <h2 id="searches" class="max-w-[17ch]">Every guest starts with a search. Which page answers it?</h2>
+        <p class="text-white/85">Hotel SEO is mostly this: knowing what someone wants when they type, and having the right page ready. These are example searches.</p>
+      </div>
+      <ul class="mt-12 border-t border-aqua">
+        {searches.map((s) => (
+          <li class="grid gap-x-10 gap-y-2 border-b border-white/20 py-6 md:grid-cols-[5fr_3fr_4fr] md:items-baseline">
+            <p class="font-display text-[1.45rem] leading-snug text-aqua">{s.q}</p>
+            <p>{s.stage}</p>
+            <p class="text-white/85">{s.page}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap band" aria-labelledby="about">
+    <div class="grid gap-8 md:grid-cols-[6fr_6fr] md:gap-14">
+      <h2 id="about" class="max-w-[14ch]">Hospitality Experience. SEO-Focused Approach.</h2>
+      <div>
+        <p class="lead">I am Nyein, a freelance SEO specialist with practical experience in the hotel and hospitality industry.</p>
+        <p class="mt-5">I know that a guest asking “is breakfast included?” is really deciding whether to book. Understanding hotel operations, guest expectations and customer experience helps me choose what a page should say, not only which keywords it should contain.</p>
+        <p class="mt-7"><a class="link" href="/about">More about me</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ivory" aria-labelledby="services">
+    <div class="wrap band">
+      <h2 id="services">SEO services for hospitality</h2>
+      <p class="lead mt-4 max-w-[36rem]">SEO is the only thing I do. Choose one service, or start with an audit and decide from there.</p>
+      <div class="mt-12"><ServiceList /></div>
+    </div>
+  </section>
+
+  <section class="wrap band" aria-labelledby="why">
+    <h2 id="why">SEO That Understands Hospitality.</h2>
+    <dl class="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
+      {WHY.map((w) => <div class="border-l-4 border-aqua pl-6"><dt class="font-display text-[1.45rem] leading-snug">{w.title}</dt><dd class="soft mt-2">{w.text}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="bg-ivory" aria-labelledby="work">
+    <div class="wrap band">
+      <h2 id="work">SEO portfolio</h2>
+      <p class="lead mt-4 max-w-[38rem]">Sample projects that show how I work. They use invented businesses and are labeled as samples until client work can be shared.</p>
+      <div class="mt-12"><ProjectList /></div>
+    </div>
+  </section>
+
+  <section class="wrap band" aria-labelledby="tools">
+    <div class="grid gap-10 md:grid-cols-[4fr_8fr] md:gap-14">
+      <h2 id="tools">SEO tools</h2>
+      <dl class="border-t border-coffee">
+        {TOOLS.map((t) => <div class="grid gap-x-8 border-b border-line py-4 sm:grid-cols-[5fr_7fr]"><dt class="font-semibold">{t.name}</dt><dd class="soft">{t.use}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="bg-ivory" aria-labelledby="blog">
+    <div class="wrap band">
+      <h2 id="blog">From the blog</h2>
+      <div class="mt-10"><PostList limit={3} /></div>
+      <p class="mt-8"><a class="link" href="/blog">Read all articles</a></p>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

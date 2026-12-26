@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Portrait from '../components/Portrait.astro';
+import CTA from '../components/CTA.astro';
+import { TOOLS } from '../data/site';
+import { WHY } from '../data/why';
+import { breadcrumbSchema } from '../lib/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }];
+---
+<Base path="/about" title="About NYEIN | Hospitality SEO Consultant in Dubai"
+  description="Meet Nyein, a freelance hospitality SEO consultant in Dubai who combines practical hotel industry experience with a search-focused approach."
+  schema={[{ '@type': 'ProfilePage', url: 'https://nyeinyadanarsoe.com/about', mainEntity: { '@id': 'https://nyeinyadanarsoe.com/#person' } }, breadcrumbSchema(crumbs)]}>
+  <PageHead crumbs={crumbs} title="Hospitality Experience. SEO-Focused Approach." lead="I am Nyein, a freelance SEO specialist in Dubai with practical experience in the hotel and hospitality industry." />
+
+  <section class="wrap band grid gap-12 md:grid-cols-[7fr_5fr] md:gap-16">
+    <div class="prose">
+      <h2 class="mt-0!">What hospitality teaches you about search</h2>
+      <p>Guests rarely ask the question they mean. “How far is the metro?” can mean “will I manage with two suitcases?” People working in hotels learn to hear the second question and answer that one too.</p>
+      <p>Search works the same way. Behind every phrase typed into Google is a person trying to decide something. My work is to find out what that is, then help your website answer it clearly.</p>
+      <h2>How it shapes my SEO work</h2>
+      <h3>Hotel operations</h3>
+      <p>Room categories, outlet hours, seasons and allotments change. I plan pages your team can keep up to date, so the website does not promise what the property no longer offers.</p>
+      <h3>Guest expectations</h3>
+      <p>Guests compare details: bed setup, view, parking, breakfast, check-in time. Those details belong high on the page, in words people search for.</p>
+      <h3>Customer experience</h3>
+      <p>A slow page or an outdated offer is the guest’s first impression of your service. I treat the website as part of the stay.</p>
+      <h2>What I do, and what I do not</h2>
+      <p>I offer SEO only. I do not run social media, paid advertising or email campaigns. If you need those, I am happy to work alongside the people who handle them.</p>
+      <p>I also do not promise rankings. No one controls Google’s results. What I can promise is clear work, honest reporting and a reason for every recommendation.</p>
+      <p>See the <a href="/services">SEO services</a> I offer, or look through the <a href="/portfolio">sample projects</a> to see how I work.</p>
+    </div>
+    <div class="self-start bg-aqua pt-8 md:sticky md:top-8"><Portrait class="block h-auto w-full" sizes="(min-width: 768px) 460px, 90vw" /></div>
+  </section>
+
+  <section class="bg-ivory" aria-labelledby="why">
+    <div class="wrap band">
+      <h2 id="why">SEO That Understands Hospitality.</h2>
+      <dl class="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
+        {WHY.map((w) => <div class="border-l-4 border-aqua pl-6"><dt class="font-display text-[1.45rem] leading-snug">{w.title}</dt><dd class="soft mt-2">{w.text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap band grid gap-10 md:grid-cols-[4fr_8fr] md:gap-14" aria-labelledby="tools">
+    <h2 id="tools">SEO tools</h2>
+    <dl class="border-t border-coffee">
+      {TOOLS.map((t) => <div class="grid gap-x-8 border-b border-line py-4 sm:grid-cols-[5fr_7fr]"><dt class="font-semibold">{t.name}</dt><dd class="soft">{t.use}</dd></div>)}
+    </dl>
+  </section>
+  <CTA />
+</Base>

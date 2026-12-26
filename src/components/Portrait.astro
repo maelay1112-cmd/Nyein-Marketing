@@ -1,0 +1,7 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/nyein-portrait.png';
+const { priority = false, class: cls = '', sizes = '(min-width: 1024px) 560px, 90vw' } = Astro.props as { priority?: boolean; class?: string; sizes?: string };
+---
+<Picture src={portrait} formats={['avif', 'webp']} fallbackFormat="png" widths={[380, 560, 760, 1086]} sizes={sizes} quality={78}
+  alt="Nyein, freelance SEO specialist in Dubai, smiling at a desk with a laptop" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} class={cls} />

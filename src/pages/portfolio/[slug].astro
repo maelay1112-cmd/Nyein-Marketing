@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CTA from '../../components/CTA.astro';
+import { getService } from '../../data/services';
+import { breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: all[(i + 1) % all.length]! } }));
+}
+const { entry, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/portfolio/${entry.id}`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio' }, { name: d.title, path }];
+const service = getService(d.service);
+---
+<Base path={path} title={d.metaTitle} description={d.description} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHead crumbs={crumbs} title={d.title} lead={d.summary} />
+  {d.status === 'sample' && (
+    <p class="bg-coffee text-white"><span class="wrap block py-4"><strong>Sample project.</strong> The business is invented and the examples are illustrative. This is not client work and no results are claimed.</span></p>
+  )}
+  <article class="wrap band grid gap-14 lg:grid-cols-[8fr_4fr] lg:gap-20">
+    <div class="min-w-0">
+      <div class="prose [&>h2:first-child]:mt-0"><Content /></div>
+      {d.results.length > 0 && (
+        <section class="mt-14 max-w-[42rem]"><h2 class="text-[1.85rem]">Results</h2>
+          <dl class="mt-6 border-t border-coffee">{d.results.map((r) => <div class="grid gap-x-8 border-b border-line py-4 sm:grid-cols-2"><dt>{r.label}<span class="soft block text-sm">{r.source}</span></dt><dd class="font-display text-2xl">{r.value}</dd></div>)}</dl>
+        </section>
+      )}
+      {d.screenshots.length > 0 && (
+        <section class="mt-14"><h2 class="text-[1.85rem]">Screenshots</h2>
+          <div class="mt-6 space-y-10">{d.screenshots.map((s) => <figure><Image src={s.src} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 760px, 92vw" class="h-auto w-full border border-line" />{s.caption && <figcaption class="soft mt-3">{s.caption}</figcaption>}</figure>)}</div>
+        </section>
+      )}
+    </div>
+    <aside class="self-start bg-ivory p-7">
+      <dl class="space-y-6">
+        {d.client && <div><dt class="font-semibold">Client</dt><dd>{d.client}</dd></div>}
+        <div><dt class="font-semibold">Business type</dt><dd>{d.business}</dd></div>
+        {d.period && <div><dt class="font-semibold">Period</dt><dd>{d.period}</dd></div>}
+        <div><dt class="font-semibold">Service</dt><dd><a class="link" href={`/services/${service.slug}`}>{service.name}</a></dd></div>
+        <div><dt class="font-semibold">Deliverables</dt><dd><ul class="mt-1 list-disc space-y-1 pl-5 marker:text-aqua">{d.deliverables.map((x) => <li>{x}</li>)}</ul></dd></div>
+      </dl>
+      {d.report && <a class="btn-line mt-7 w-full" href={d.report}>Open the report</a>}
+    </aside>
+  </article>
+  <p class="wrap pb-18 md:pb-24">Next project: <a class="link" href={`/portfolio/${next.id}`}>{next.data.title}</a></p>
+  <CTA title="Would you like this for your own website?" />
+</Base>

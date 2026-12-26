@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-aqua: #85ced1;
+  --color-aqua-soft: #d9eff0;
+  --color-coffee: #4a342e;
+  --color-coffee-deep: #38261f;
+  --color-coffee-soft: #6b5750;
+  --color-ivory: #f5f3ef;
+  --color-line: #d8d0c9;
+  --font-display: 'Marcellus', 'Marcellus Fallback', Georgia, serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+}
+
+@font-face {
+  font-family: 'Marcellus Fallback';
+  src: local('Georgia');
+  size-adjust: 97%;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-[1.0625rem] leading-[1.65] text-coffee antialiased; }
+  h1, h2, h3 { @apply font-display font-normal text-balance; }
+  h1 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); line-height: 1.06; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.9rem, 1.45rem + 1.8vw, 2.85rem); line-height: 1.14; }
+  h3 { @apply text-[1.375rem] leading-snug; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-coffee); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-aqua); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8; }
+  .band { @apply py-18 md:py-26; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center bg-coffee px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-coffee-deep; }
+  .btn-line { @apply inline-flex min-h-12 items-center justify-center border border-coffee px-6 py-3 text-center font-semibold text-coffee transition-colors hover:bg-aqua-soft; }
+  .link { @apply font-semibold underline decoration-aqua decoration-2 underline-offset-[5px] hover:decoration-coffee; }
+  .lead { @apply text-lg leading-relaxed text-coffee-soft md:text-xl md:leading-relaxed; }
+  .soft { @apply text-coffee-soft; }
+
+  /* Lobby directory: the ruled list used for services, tools and projects */
+  .directory { @apply border-t border-coffee; }
+  .directory > li { @apply border-b border-line; }
+  .directory > li > a { @apply -mx-4 grid gap-x-10 gap-y-1 px-4 py-6 transition-colors hover:bg-aqua-soft md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-baseline; }
+
+  .field { @apply mt-1.5 block w-full border border-coffee/50 bg-white px-4 py-3 text-coffee placeholder:text-coffee-soft/80 focus:border-coffee; }
+  .dev-note { @apply border-2 border-dashed border-coffee/50 bg-white p-4 text-sm; }
+
+  .prose { @apply max-w-[42rem]; }
+  .prose > * + * { @apply mt-5; }
+  .prose h2 { @apply mt-14 text-[1.85rem]; }
+  .prose h3 { @apply mt-9; }
+  .prose a { @apply font-semibold underline decoration-aqua decoration-2 underline-offset-4 hover:decoration-coffee; }
+  .prose ul { @apply list-disc space-y-2 pl-5 marker:text-aqua; }
+  .prose ol { @apply list-decimal space-y-2 pl-5 marker:font-semibold; }
+  .prose blockquote { @apply border-l-4 border-aqua pl-5; }
+  .prose table { @apply block w-full overflow-x-auto text-[0.95rem]; }
+  .prose th { @apply border-b border-coffee py-2.5 pr-6 text-left align-bottom font-semibold; }
+  .prose td { @apply min-w-36 border-b border-line py-2.5 pr-6 align-top; }
+}

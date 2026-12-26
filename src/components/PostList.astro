@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+const { heading = 'h3', limit, only } = Astro.props as { heading?: 'h2' | 'h3'; limit?: number; only?: string[] };
+const H = heading;
+const posts = (await getCollection('blog', (p) => !p.data.draft))
+  .filter((p) => !only || only.includes(p.id))
+  .sort((a, b) => +b.data.published - +a.data.published || a.id.localeCompare(b.id))
+  .slice(0, limit);
+---
+<ul class="directory">
+  {posts.map((p) => (
+    <li><a href={`/blog/${p.id}`}>
+      <span class="font-semibold">{p.data.topic}</span>
+      <span class="block"><H class="text-[1.5rem] leading-tight">{p.data.title}</H><span class="soft mt-2 block">{p.data.description}</span></span>
+    </a></li>
+  ))}
+</ul>

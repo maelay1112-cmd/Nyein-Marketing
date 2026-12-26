@@ -1,0 +1,28 @@
+---
+import Mark from './Mark.astro';
+import { NAV, SITE, whatsappUrl } from '../data/site';
+import { SERVICES } from '../data/services';
+---
+<footer class="on-dark bg-coffee text-white">
+  <div class="wrap grid gap-12 py-16 md:grid-cols-[5fr_4fr_3fr]">
+    <div>
+      <div class="flex items-center gap-3"><Mark tone="light" class="h-12 w-auto" /><span class="font-display text-3xl tracking-[0.14em]">{SITE.name}</span></div>
+      <p class="mt-6 max-w-xs text-white/85">{SITE.jobTitle} for hotels, restaurants and hospitality businesses in {SITE.city}, UAE.</p>
+    </div>
+    <nav aria-label="Services">
+      <h2 class="text-xl">Services</h2>
+      <ul class="mt-4 grid gap-x-6 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+        {SERVICES.map((s) => <li><a class="block py-1.5 text-white/85 hover:text-aqua hover:underline" href={`/services/${s.slug}`}>{s.name}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Footer">
+      <h2 class="text-xl">Site</h2>
+      <ul class="mt-4">
+        {[...NAV, { label: 'Contact', href: '/contact' }].map((n) => <li><a class="block py-1.5 text-white/85 hover:text-aqua hover:underline" href={n.href}>{n.label}</a></li>)}
+        {SITE.whatsapp && <li><a class="block py-1.5 text-white/85 hover:text-aqua hover:underline" href={whatsappUrl()}>WhatsApp</a></li>}
+        {SITE.linkedin && <li><a class="block py-1.5 text-white/85 hover:text-aqua hover:underline" rel="me noopener" href={SITE.linkedin}>LinkedIn</a></li>}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap"><p class="border-t border-white/20 py-6 text-sm text-white/80">© {new Date().getFullYear()} {SITE.name}. Search rankings can never be guaranteed, and I will not promise them.</p></div>
+</footer>

@@ -1,0 +1,14 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { Crumb } from '../lib/schema';
+interface Props { title: string; lead?: string; crumbs: Crumb[] }
+const { title, lead, crumbs } = Astro.props;
+---
+<div class="bg-aqua">
+  <div class="wrap pt-8 pb-14 md:pb-20">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-10 max-w-[19ch] md:mt-14">{title}</h1>
+    {lead && <p class="mt-6 max-w-[38rem] text-lg leading-relaxed md:text-xl md:leading-relaxed">{lead}</p>}
+    <slot />
+  </div>
+</div>

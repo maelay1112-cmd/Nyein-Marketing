@@ -1,0 +1,19 @@
+---
+import { SITE, whatsappUrl } from '../data/site';
+const links = [
+  SITE.email && { label: 'Email', text: SITE.email, href: `mailto:${SITE.email}` },
+  SITE.whatsapp && { label: 'WhatsApp', text: `+${SITE.whatsapp}`, href: whatsappUrl() },
+  SITE.linkedin && { label: 'LinkedIn', text: 'View my profile', href: SITE.linkedin },
+].filter(Boolean) as { label: string; text: string; href: string }[];
+const missing = [!SITE.email && 'email', !SITE.whatsapp && 'WhatsApp', !SITE.linkedin && 'LinkedIn'].filter(Boolean);
+---
+{links.length > 0 && (
+  <dl class="space-y-5">
+    {links.map((l) => (
+      <div><dt class="soft">{l.label}</dt><dd><a class="link text-lg break-words" href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>{l.text}</a></dd></div>
+    ))}
+  </dl>
+)}
+{import.meta.env.DEV && missing.length > 0 && (
+  <p class="dev-note mt-5">Only you can see this note. Add your {missing.join(', ')} in <code>src/data/site.ts</code> and <code>.env</code> to show them here.</p>
+)}

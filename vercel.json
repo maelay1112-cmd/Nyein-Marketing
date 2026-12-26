@@ -1,4 +1,9 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/services/seo", "destination": "/services", "permanent": true },
+    { "source": "/services/digital-marketing", "destination": "/services", "permanent": true },
+    { "source": "/services/email-marketing", "destination": "/services", "permanent": true }
+  ]
 }

@@ -1,0 +1,13 @@
+---
+interface Props { title?: string; text?: string }
+const {
+  title = 'Let’s Improve Your Hotel’s Search Visibility.',
+  text = 'Send your website address and one thing you want more of: room enquiries, table bookings, events. I will reply with a few first questions.',
+} = Astro.props;
+---
+<section class="bg-aqua">
+  <div class="wrap grid gap-8 py-16 md:grid-cols-[7fr_5fr] md:items-end md:py-22">
+    <h2 class="max-w-[16ch]">{title}</h2>
+    <div><p>{text}</p><a href="/contact" class="btn mt-6">Start Your SEO Project</a></div>
+  </div>
+</section>

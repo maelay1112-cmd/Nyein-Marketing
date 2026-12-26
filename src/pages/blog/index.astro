@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostList from '../../components/PostList.astro';
+import CTA from '../../components/CTA.astro';
+import { breadcrumbSchema } from '../../lib/schema';
+import { abs } from '../../data/site';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }];
+---
+<Base path="/blog" title="Hotel & Hospitality SEO Blog | NYEIN"
+  description="Practical SEO articles for hotels, restaurants and cafés: hotel SEO strategy, local search, technical SEO, keyword research and website optimization."
+  schema={[breadcrumbSchema(crumbs), { '@type': 'Blog', name: 'NYEIN SEO blog', url: abs('/blog') }]}>
+  <PageHead crumbs={crumbs} title="SEO for people who run hotels and restaurants" lead="Plain explanations you can use on your own website, with or without my help." />
+  <section class="wrap band" aria-label="Articles"><PostList heading="h2" /></section>
+  <CTA />
+</Base>

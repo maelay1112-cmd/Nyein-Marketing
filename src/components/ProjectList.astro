@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+const { heading = 'h3', limit } = Astro.props as { heading?: 'h2' | 'h3'; limit?: number };
+const H = heading;
+const items = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order).slice(0, limit);
+---
+<ul class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+  {items.map((p) => (
+    <li class="bg-white">
+      <a href={`/portfolio/${p.id}`} class="flex h-full flex-col p-7 transition-colors hover:bg-aqua-soft">
+        <span class:list={['self-start px-3 py-1 text-sm font-semibold', p.data.status === 'sample' ? 'bg-ivory ring-1 ring-coffee/40' : 'bg-coffee text-white']}>{p.data.status === 'sample' ? 'Sample project' : 'Client project'}</span>
+        <H class="mt-10 text-[1.6rem] leading-tight">{p.data.title}</H>
+        <p class="soft mt-3">{p.data.summary}</p>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,43 @@
+---
+import Mark from './Mark.astro';
+import { NAV, SITE } from '../data/site';
+const { path } = Astro.props as { path: string };
+const active = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+<header class="relative z-20 border-b border-line bg-white">
+  <div class="wrap flex h-20 items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3" aria-label={`${SITE.name}, home`}>
+      <Mark class="h-11 w-auto" />
+      <span class="font-display text-[1.6rem] leading-none tracking-[0.14em]">{SITE.name}</span>
+    </a>
+    <nav aria-label="Main" class="hidden items-center gap-8 md:flex">
+      {NAV.map((n) => (
+        <a href={n.href} aria-current={active(n.href) ? 'page' : undefined}
+          class="py-2 font-medium decoration-aqua decoration-[3px] underline-offset-8 hover:underline aria-[current]:underline">{n.label}</a>
+      ))}
+      <a href="/contact" class="btn min-h-11 px-5 py-2">Contact</a>
+    </nav>
+    <button type="button" id="menu-button" aria-expanded="false" aria-controls="menu" class="-mr-2 min-h-12 px-2 font-semibold md:hidden">Menu</button>
+  </div>
+  <nav id="menu" aria-label="Mobile" hidden class="absolute inset-x-0 top-full border-b border-coffee bg-white md:hidden">
+    <ul class="wrap pt-2 pb-6">
+      {NAV.map((n) => (
+        <li class="border-b border-line"><a href={n.href} aria-current={active(n.href) ? 'page' : undefined} class="block py-4 font-display text-2xl">{n.label}</a></li>
+      ))}
+      <li class="pt-6"><a href="/contact" class="btn w-full">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#menu-button')!;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+  const set = (open: boolean) => {
+    menu.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Close' : 'Menu';
+  };
+  button.addEventListener('click', () => set(menu.hidden));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) { set(false); button.focus(); }
+  });
+</script>

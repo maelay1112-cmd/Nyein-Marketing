@@ -1,0 +1,13 @@
+---
+import { SERVICES } from '../data/services';
+const { heading = 'h3' } = Astro.props as { heading?: 'h2' | 'h3' };
+const H = heading;
+---
+<ul class="directory">
+  {SERVICES.map((s) => (
+    <li><a href={`/services/${s.slug}`}>
+      <H class="text-[1.6rem] leading-tight md:text-[1.85rem]">{s.name}</H>
+      <p class="soft">{s.short}</p>
+    </a></li>
+  ))}
+</ul>
